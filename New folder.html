@@ -1,0 +1,672 @@
+[6/2/2026 12:25 PM] Buvijonim: <!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Bazar - Avtomobil Bozori</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: #ffd700;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffd700;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-login {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-register {
+            background: #ffd700;
+            color: #1e3c72;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1920');
+            background-size: cover;
+            background-position: center;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 70px;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        /* Search Section */
+        .search-section {
+            background: white;
+            padding: 30px;
+            margin-top: -50px;
+            margin-left: 50px;
+            margin-right: 50px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .search-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group select,
+        .form-group input {
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group select:focus,
+        .form-group input:focus {
+            outline: none;
+            border-color: #1e3c72;
+        }
+[6/2/2026 12:25 PM] Buvijonim: .search-btn {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .search-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(30, 60, 114, 0.4);
+        }
+
+        /* Categories */
+        .categories {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            color: #333;
+            margin-bottom: 40px;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .category-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .category-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .category-card h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .category-card p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Cars Grid */
+        .cars-section {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .cars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .car-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .car-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .car-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 60px;
+        }
+
+        .car-info {
+            padding: 20px;
+        }
+
+        .car-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .car-price {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1e3c72;
+            margin-bottom: 15px;
+        }
+
+        .car-details {
+            display: flex;
+            gap: 15px;
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .car-detail {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .car-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .car-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 60px 20px;
+            color: white;
+        }
+[6/2/2026 12:25 PM] Buvijonim: .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 48px;
+            margin-bottom: 10px;
+            color: #ffd700;
+        }
+
+        .stat-item p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a2e;
+            color: white;
+            padding: 60px 20px 30px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-section h4 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #ffd700;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #ffd700;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid #333;
+            color: #888;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                gap: 15px;
+            }
+
+            .hero-content h1 {
+                font-size: 32px;
+            }
+
+            .search-section {
+                margin: -30px 20px 0;
+            }
+
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                🚗 <span>Auto</span>Bazar
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#">Bosh sahifa</a></li>
+                    <li><a href="#">Mashinalar</a></li>
+                    <li><a href="#">Sotuvchilar</a></li>
+                    <li><a href="#">Xizmatlar</a></li>
+                    <li><a href="#">Aloqa</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button class="btn btn-login">Kirish</button>
+                <button class="btn btn-register">Ro'yxatdan o'tish</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Eng Yaxshi Avtomobil Bozori</h1>
+            <p>O'zingiz uchun ideal mashinani toping - arzon va ishonchli!</p>
+        </div>
+    </section>
+[6/2/2026 12:25 PM] Buvijonim: <!-- Search Section -->
+    <section class="search-section">
+        <form class="search-form">
+            <div class="form-group">
+                <label>Marka</label>
+                <select>
+                    <option value="">Barcha markalar</option>
+                    <option value="toyota">Toyota</option>
+                    <option value="hyundai">Hyundai</option>
+                    <option value="kia">Kia</option>
+                    <option value="chevrolet">Chevrolet</option>
+                    <option value="ford">Ford</option>
+                    <option value="bmw">BMW</option>
+                    <option value="mercedes">Mercedes</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Model</label>
+                <select>
+                    <option value="">Barcha modellar</option>
+                    <option value="camry">Camry</option>
+                    <option value="corolla">Corolla</option>
+                    <option value="sonata">Sonata</option>
+                    <option value="k5">K5</option>
+                    <option value="malibu">Malibu</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Narx (dan)</label>
+                <input type="number" placeholder="Min narx">
+            </div>
+            <div class="form-group">
+                <label>Narx (gacha)</label>
+                <input type="number" placeholder="Max narx">
+            </div>
+            <div class="form-group">
+                <label>Yil</label>
+                <select>
+                    <option value="">Barcha yillar</option>
+                    <option value="2024">2024</option>
+                    <option value="2023">2023</option>
+                    <option value="2022">2022</option>
+                    <option value="2021">2021</option>
+                    <option value="2020">2020</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Tanlov</label>
+                <button type="submit" class="search-btn">🔍 Qidirish</button>
+            </div>
+        </form>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories">
+        <h2 class="section-title">Avtomobil Kategoriyalari</h2>
+        <div class="categories-grid">
+            <div class="category-card">
+                <div class="category-icon">🚙</div>
+                <h3>Yengil Avtomobillar</h3>
+                <p>500+ e'lon</p>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">🚐</div>
+                <h3>Minivenlar</h3>
+                <p>200+ e'lon</p>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">🚓</div>
+                <h3>Jip va SUV</h3>
+                <p>350+ e'lon</p>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">🛻</div>
+                <h3>Yuk Mashinalari</h3>
+                <p>150+ e'lon</p>
+            </div>
+        </div>
+    </section>
+[6/2/2026 12:25 PM] Buvijonim: <!-- Cars Grid -->
+    <section class="cars-section">
+        <h2 class="section-title">So'ngi Qo'shilgan E'lonlar</h2>
+        <div class="cars-grid">
+            <div class="car-card">
+                <div class="car-image">🚗</div>
+                <div class="car-info">
+                    <h3 class="car-title">Toyota Camry 2023</h3>
+                    <p class="car-price">$35,000</p>
+                    <div class="car-details">
+                        <span class="car-detail">📅 2023</span>
+                        <span class="car-detail">⛽️ Benzin</span>
+                        <span class="car-detail">⚙️ Avtomat</span>
+                    </div>
+                    <button class="car-btn">Batafsil ko'rish</button>
+                </div>
+            </div>
+            <div class="car-card">
+                <div class="car-image">🚙</div>
+                <div class="car-info">
+                    <h3 class="car-title">Hyundai Sonata 2022</h3>
+                    <p class="car-price">$28,000</p>
+                    <div class="car-details">
+                        <span class="car-detail">📅 2022</span>
+                        <span class="car-detail">⛽️ Benzin</span>
+                        <span class="car-detail">⚙️ Avtomat</span>
+                    </div>
+                    <button class="car-btn">Batafsil ko'rish</button>
+                </div>
+            </div>
+            <div class="car-card">
+                <div class="car-image">🚐</div>
+                <div class="car-info">
+                    <h3 class="car-title">Kia K5 2023</h3>
+                    <p class="car-price">$32,000</p>
+                    <div class="car-details">
+                        <span class="car-detail">📅 2023</span>
+                        <span class="car-detail">⛽️ Gibrid</span>
+                        <span class="car-detail">⚙️ Avtomat</span>
+                    </div>
+                    <button class="car-btn">Batafsil ko'rish</button>
+                </div>
+            </div>
+            <div class="car-card">
+                <div class="car-image">🚓</div>
+                <div class="car-info">
+                    <h3 class="car-title">Chevrolet Malibu 2021</h3>
+                    <p class="car-price">$24,000</p>
+                    <div class="car-details">
+                        <span class="car-detail">📅 2021</span>
+                        <span class="car-detail">⛽️ Benzin</span>
+                        <span class="car-detail">⚙️ Avtomat</span>
+                    </div>
+                    <button class="car-btn">Batafsil ko'rish</button>
+                </div>
+            </div>
+            <div class="car-card">
+                <div class="car-image">🚗</div>
+                <div class="car-info">
+                    <h3 class="car-title">BMW X5 2020</h3>
+                    <p class="car-price">$55,000</p>
+                    <div class="car-details">
+                        <span class="car-detail">📅 2020</span>
+                        <span class="car-detail">⛽️ Benzin</span>
+                        <span class="car-detail">⚙️ Avtomat</span>
+                    </div>
+                    <button class="car-btn">Batafsil ko'rish</button>
+                </div>
+            </div>
+            <div class="car-card">
+                <div class="car-image">🚙</div>
+                <div class="car-info">
+                    <h3 class="car-title">Mercedes C-Class 2022</h3>
+                    <p class="car-price">$48,000</p>
+                    <div class="car-details">
+                        <span class="car-detail">📅 2022</span>
+                        <span class="car-detail">⛽️ Benzin</span>
+                        <span class="car-detail">⚙️ Avtomat</span>
+                    </div>
+                    <button class="car-btn">Batafsil ko'rish</button>
+                </div>
+            </div>
+        </div>
+    </section>
+[6/2/2026 12:25 PM] Buvijonim: <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="stats-container">
+            <div class="stat-item">
+                <h3>5,000+</h3>
+                <p>E'lonlar</p>
+            </div>
+            <div class="stat-item">
+                <h3>2,500+</h3>
+                <p>Sotuvchilar</p>
+            </div>
+            <div class="stat-item">
+                <h3>10,000+</h3>
+                <p>Foydalanuvchilar</p>
+            </div>
+            <div class="stat-item">
+                <h3>98%</h3>
+                <p>Mamnun mijozlar</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>🚗 AutoBazar</h4>
+                <p>O'zbekistondagi eng yaxshi avtomobil bozori. Biz bilan o'zingiz uchun ideal mashinani toping!</p>
+            </div>
+            <div class="footer-section">
+                <h4>Tezkor Havolalar</h4>
+                <ul>
+                    <li><a href="#">Bosh sahifa</a></li>
+                    <li><a href="#">Mashinalar</a></li>
+                    <li><a href="#">E'lon qo'shish</a></li>
+                    <li><a href="#">Biz haqimizda</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Yordam</h4>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Qoidalar</a></li>
+                    <li><a href="#">Maxfiylik siyosati</a></li>
+                    <li><a href="#">Aloqa</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Bog'lanish</h4>
+                <ul>
+                    <li>📍 Toshkent, O'zbekiston</li>
+                    <li>📞 +998 90 123-45-67</li>
+                    <li>✉️ info@autobazar.uz</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 AutoBazar. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+</body>
+</html>
